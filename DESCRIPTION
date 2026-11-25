@@ -2,7 +2,6 @@ Type: Package
 Package: SticsOnR
 Title: Manage STICS Simulations Running the Executable or JavaStics,
 Version: 1.5.0
-Date: 2026-09-11
 Authors@R: c(
     person("Patrice", "Lecharpentier", , "patrice.lecharpentier@inrae.fr", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-4044-4322")),
