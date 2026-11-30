@@ -1,3 +1,31 @@
+# SticsOnR 1.5.0 _2026-11-30_
+
+MAIN CHANGES:
+  * set verbose to FALSE in stics_wrapper
+  * feat: add a progress bar to stics_wrapper
+  * refactor: replace `doParallel/foreach` with `future` in stics_wrapper
+
+FIXES:
+  * Removed `print`, `message` are now used
+  * use `return` instead od implicit return
+  * Removed use of `getwd` and `setwd`
+  * Complete functions documentation and `None` when functions do not returned object
+  * Replaced %>% with |>pipe
+  * javastics runs error detection (for failing STICS simulations)
+  * report failed USMs in rotations instead of stopping
+  * replace wrong next() calls with `next`
+
+DOCUMENTATION:
+  * DESCRIPTION improved
+  * README update (install procedure, text, check status badge link
+
+TESTS:
+  * Bump actions/cache from 5 to 6
+  * Bump actions/github-script from 7 to 9
+  * Bump actions/upload-artifact from 6 to 7
+  * Bump actions/checkout from 4 to 7
+
+
 # SticsOnR 1.4.0 _2026-09-11_
 
 MAIN CHANGES:
