@@ -448,7 +448,7 @@ run_rotation <- function(
       if ("situation" %in% names(param_values_sit)) {
         sit_name <- situation
         param_values_sit <- param_values_sit |>
-          dplyr::filter(situation == sit_name) |
+          dplyr::filter(situation == sit_name) |>
           dplyr::select(-situation)
       }
       if ("variete" %in% names(param_values_sit)) {
