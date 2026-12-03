@@ -58,6 +58,10 @@ run_javastics <- function(
   stics_exe = "modulostics",
   java_cmd = "java"
 ) {
+  # Restore the user working directory on exit (setwd() is used below)
+  current_wd <- getwd()
+  on.exit(setwd(current_wd), add = TRUE)
+
   # Use absolute path from now on:
   javastics <- normalizePath(javastics, winslash = "/")
   workspace <- normalizePath(

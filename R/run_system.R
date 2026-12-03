@@ -59,6 +59,10 @@ run_system <- function(
   check = TRUE,
   verbose = FALSE
 ) {
+  # Restore the user working directory on exit (setwd() is used below)
+  first_wd <- getwd()
+  on.exit(setwd(first_wd), add = TRUE)
+
   # Default one usm directory
   run_dir <- normalizePath(workspace, winslash = "/")
 

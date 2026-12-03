@@ -753,7 +753,7 @@ run_rotation <- function(
               dplyr::mutate(
                 dplyr::across(
                   dplyr::all_of(
-                    intersect(stages_list, names(.))
+                    intersect(stages_list, names(sim_tmp))
                   ),
                   ~ dplyr::na_if(., 0)
                 ) |>
