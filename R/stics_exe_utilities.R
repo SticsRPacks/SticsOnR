@@ -36,7 +36,7 @@
 #' @note "stics_modulo", "sticsmodulo" and "modulostics" are synonyms for the
 #' standard STICS executable.
 #'
-#' @return Nothing. Update the "preference.xml" file in the config of JavaStics.
+#' @return None
 #'
 #' @examples
 #' \dontrun{
@@ -59,11 +59,11 @@ set_stics_exe <- function(
   verbose = TRUE
 ) {
   # checking javastics path
-  SticsRFiles:::check_java_path(javastics)
+  check_javastics_path(javastics)
 
   if (stics_exe == "stics_modulo" || stics_exe == "sticsmodulo") {
     # ' stics_exe= "modulostics"
-    switch(SticsRFiles:::user_os(),
+    switch(user_os(),
       lin = {
         "modulostics_linux"
       },
@@ -184,7 +184,7 @@ set_stics_exe <- function(
   new_stics_name <- paste0(
     gsub(".exe", "", exe_file_name),
     "_",
-    SticsRFiles:::user_os()
+    user_os()
   )
 
   # Check if the name already exist:
@@ -199,7 +199,7 @@ set_stics_exe <- function(
         new_stics_name <- paste0(
           gsub(".exe", "", exe_file_name),
           "_",
-          SticsRFiles:::user_os(),
+          user_os(),
           "_",
           i
         )
@@ -277,24 +277,24 @@ set_stics_exe <- function(
 #'
 list_stics_exe <- function(javastics) {
   # checking javastics path
-  SticsRFiles:::check_java_path(javastics)
+  check_javastics_path(javastics)
 
   # If the preferences file does not exist, or is incomplete, it means JavaStics
   # was never used before. So we have to use a template for the preferences.
-  is_pref <- SticsRFiles:::exists_javastics_pref(javastics)
+  is_pref <- exists_javastics_pref(javastics)
 
   config_pref <- file.path(javastics, "config", "preferences.xml")
 
   if (!is_pref) {
     cli::cli_alert_info("Preference file not found in {.code javastics}.")
-    SticsRFiles:::init_javastics_pref(javastics, overwrite = FALSE)
+    init_javastics_pref(javastics, overwrite = FALSE)
   } else {
     # If the preferences is availabble, control that it is complete
     # (it is not on at install)
 
     xml_pref <- get_xml_doc(config_pref)
 
-    current_stics <- SticsRFiles:::get_values(
+    current_stics <- get_doc_values(
       xml_pref,
       '//entry[@key="model.last"]'
     )
@@ -303,18 +303,18 @@ list_stics_exe <- function(javastics) {
         "Preference file in {.code javastics}
                           was found incomplete."
       )
-      SticsRFiles:::init_javastics_pref(javastics, overwrite = TRUE)
+      init_javastics_pref(javastics, overwrite = TRUE)
     }
   }
 
   xml_pref <- get_xml_doc(config_pref)
 
-  current_stics <- SticsRFiles:::get_values(
+  current_stics <- get_doc_values(
     xml_pref,
     '//entry[@key="model.last"]'
   )
 
-  stics_list <- SticsRFiles:::get_values(xml_pref, '//entry[@key="model.list"]')
+  stics_list <- get_doc_values(xml_pref, '//entry[@key="model.list"]')
   stics_list_parsed <- gsub(
     "\\{|\\}",
     "",
@@ -548,7 +548,7 @@ check_stics_exe <- function(
   }
 
   # Make the file executable if needed for linux or Mac
-  if (!SticsRFiles:::set_file_executable(model_path)) {
+  if (!set_file_executable(model_path)) {
     if (stop_on_error) {
       stop(paste("Cannot give execute permissions for model: ", model_path))
     } else {
@@ -607,15 +607,15 @@ check_stics_exe <- function(
 #'
 select_stics_exe <- function(javastics, stics_exe = "stics_modulo") {
   # checking javastics path
-  SticsRFiles:::check_java_path(javastics)
+  check_javastics_path(javastics)
 
   if (stics_exe == "stics_modulo" || stics_exe == "sticsmodulo") {
     stics_exe <- "modulostics"
   }
 
   # if no preference have been set yet
-  if (!SticsRFiles:::exists_javastics_pref(javastics)) {
-    SticsRFiles:::init_javastics_pref(javastics)
+  if (!exists_javastics_pref(javastics)) {
+    init_javastics_pref(javastics)
   }
 
   # If the executable does not exist yet in the preference file:
@@ -641,7 +641,7 @@ select_stics_exe <- function(javastics, stics_exe = "stics_modulo") {
 
   xml_pref <- get_xml_doc(xml_path)
 
-  current_model <- SticsRFiles:::get_values(
+  current_model <- get_doc_values(
     xml_pref,
     '//entry[@key="model.last"]'
   )
@@ -709,7 +709,7 @@ exist_stics_exe <- function(javastics, stics_exe) {
 #'
 remove_stics_exe <- function(javastics, stics_exe) {
   # checking javastics path
-  SticsRFiles:::check_java_path(javastics)
+  check_javastics_path(javastics)
 
   if (!exist_stics_exe(javastics, stics_exe)) {
     warning(
