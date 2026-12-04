@@ -48,7 +48,7 @@ run_system_cmd <- function(command, com_args = "", output = FALSE) {
         attr(ret, "status")
       )
     }
-    return(err_status)
+    err_status
   }
 
   # Attaching the command output as a status attribute
