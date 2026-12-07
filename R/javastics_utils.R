@@ -682,5 +682,5 @@ delete_doc <- function(xml_doc) {
 #' @noRd
 #'
 save_doc <- function(xml_doc, xml_path) {
-  suppressMessages(val <- SticsRFiles:::save_xml_doc(xml_doc))
+  suppressMessages(val <- SticsRFiles:::save_xml_doc(xml_doc, xml_path))
 }
