@@ -302,8 +302,6 @@ exists_javastics_path <- function() {
 #' check_javastics_path("/path/to/JavaSTICS/folder")
 #' }
 #'
-#'
-#'
 #' @keywords internal
 #'
 #'
