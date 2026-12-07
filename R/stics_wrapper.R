@@ -1266,12 +1266,12 @@ stics_wrapper_options <- function(
   if (stics_exe == "modulostics") {
     # using the exe name instead of the identifier to select the right one
     # for the user's OS
-    stics_exe <- paste0("stics_modulo", SticsRFiles:::os_suffix())
+    stics_exe <- paste0("stics_modulo", os_suffix())
   }
 
   if (!is.null(javastics)) {
     # Checking javastics path if present
-    SticsRFiles:::check_java_path(javastics)
+    check_javastics_path(javastics)
   }
 
   # Case 1: stics_exe is a model name present in the preference file:
