@@ -699,7 +699,7 @@ set_doc_values <- function(xml_doc, xpath, value) {
 #' @noRd
 #'
 delete_doc <- function(xml_doc) {
-  suppressMessages(invisible((SticsRFiles:::delete(xml_doc)))
+  suppressMessages(invisible(SticsRFiles:::delete(xml_doc)))
 }
 
 #' Deleting an xml document
