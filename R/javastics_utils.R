@@ -240,6 +240,30 @@ get_javastics_path <- function() {
   attr(exists_javastics_path(), "path")
 }
 
+
+#' Set JavaSTICS path in `javastics_path` environment variable
+#'
+#' @param javastics_path Absolute path of the root directory of JavaSTICS
+#' @param write boolean, TRUE if `javastics_path` has to be written in
+#' a `.Renviron` file, FALSE otherwise
+#'
+# @return
+#' @keywords internal
+#'
+#' @noRd
+#'
+# @examples
+set_javastics_path <- function(javastics_path, write = FALSE) {
+  if (!dir.exists(javastics_path)) {
+    stop(javastics_path, ": is not an existing path, aborting !")
+  }
+
+  Sys.setenv(javastics_path = javastics_path)
+
+  if (write) write_javastics_path(javastics_path)
+}
+
+
 #' Evaluates if a `javastics_path` environment variable exists
 #'
 #' @return boolean, TRUE if the variable exists, FALSE otherwise.
