@@ -84,13 +84,13 @@ run_javastics <- function(
   }
 
   # Checking javastics path
-  SticsRFiles:::check_java_path(javastics)
+  check_javastics_path(javastics)
 
   # Getting right executable name for the platform
   if (stics_exe == "modulostics") {
     # using the exe name instead of the identifier to select the right one
     # for the user's OS
-    stics_exe <- paste0("stics_modulo", SticsRFiles:::os_suffix())
+    stics_exe <- paste0("stics_modulo", os_suffix())
   }
 
   # Model path
@@ -117,7 +117,7 @@ run_javastics <- function(
   setwd(javastics)
 
   # Checking and getting JavaStics workspace path
-  ws <- SticsRFiles:::check_java_workspace(javastics, workspace)
+  ws <- check_javastics_workspace(javastics, workspace)
   if (is.null(ws)) {
     return()
   }
@@ -155,7 +155,7 @@ run_javastics <- function(
   # using JavaStics command line interface
   cmd_type <- "run"
   if (optim) cmd_type <- "generate"
-  cmd_list <- SticsRFiles:::get_javastics_cmd(
+  cmd_list <- get_javastics_cmd(
     javastics,
     java_cmd = java_cmd,
     type = cmd_type,

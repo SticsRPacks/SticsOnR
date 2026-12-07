@@ -30,7 +30,8 @@ use \code{TRUE} (default), \code{FALSE} otherwise}
 \item{optim}{Logical value (optional), \code{TRUE} to force code_optim value to 1,
 \code{FALSE} otherwise (default)}
 
-\item{verbose}{Optional logical value for displaying information while running
+\item{verbose}{Optional logical value for displaying information
+while running
 (TRUE, default) or not (FALSE)}
 
 \item{stics_exe}{The name, executable or path of the stics executable to use
@@ -39,7 +40,8 @@ use \code{TRUE} (default), \code{FALSE} otherwise}
 \item{java_cmd}{The java virtual machine command name or executable path}
 }
 \value{
-A named list in which each element contains: usm "name", "error" status
+A named list in which each element contains: usm "name",
+"error" status
 (logical) and an output "message" (JavaStics commandline execution output)
 }
 \description{
