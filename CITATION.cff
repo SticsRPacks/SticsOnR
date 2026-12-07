@@ -279,6 +279,18 @@ references:
   year: '2025'
   doi: 10.32614/CRAN.package.tidyr
 - type: software
+  title: 'XML: Tools for Parsing and Generating XML Within R and S-Plus'
+  notes: Imports
+  url: https://codeberg.org/aitap/XML
+  repository: https://CRAN.R-project.org/package=XML
+  authors:
+  - family-names: Temple Lang
+    given-names: Duncan
+    email: duncan@r-project.org
+    orcid: https://orcid.org/0000-0003-0159-1546
+  year: '2026'
+  doi: 10.32614/CRAN.package.XML
+- type: software
   title: 'covr: Test Coverage for Packages'
   notes: Suggests
   url: https://covr.r-lib.org
