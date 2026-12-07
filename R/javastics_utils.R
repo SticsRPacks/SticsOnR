@@ -394,6 +394,7 @@ get_javastics_workspace <- function(javastics) {
 #' @keywords internal
 #'
 #' @noRd
+#' @importFrom XML xmlParseString
 #'
 
 set_javastics_workspace <- function(javastics, workspace) {
@@ -407,7 +408,7 @@ set_javastics_workspace <- function(javastics, workspace) {
 
   xml_path <- file.path(javastics, "config", "preferences.xml")
 
-  xml_pref <- SticsRFiles:::xmldocument(xml_path)
+  xml_pref <- get_xml_doc(xml_path)
 
   # checking if workspace is a relative to javaStics path or
   # an absolute one exists
@@ -432,7 +433,7 @@ set_javastics_workspace <- function(javastics, workspace) {
   # we set pref file before, but using JavaSTICS interface first
   # doesn't fix a default workspace, so ...
   if (base::is.null(current_wd)) {
-    n <- XML::xmlParseString(
+    n <- xmlParseString(
       paste0("<entry key=\"workingDirectory.current\">", workspace, "</entry>")
     )
     SticsRFiles:::add_nodes(xml_pref, n)
@@ -447,7 +448,7 @@ set_javastics_workspace <- function(javastics, workspace) {
     }
 
     # else, setting entry value
-    SticsRfiles:::set_values(
+    set_doc_values(
       xml_pref,
       '//entry[@key="workingDirectory.current"]',
       workspace
@@ -455,7 +456,7 @@ set_javastics_workspace <- function(javastics, workspace) {
   }
 
   # writing file
-  SticsRfiles:::save_xml_doc(xml_pref, xml_path)
+  get_xml_doc(xml_pref)
 
   delete_doc(xml_pref)
 }
@@ -472,6 +473,7 @@ set_javastics_workspace <- function(javastics, workspace) {
 #' of a workspace (Optional)
 #'
 #' @return An absolute JavaSTICS workspace path
+#'
 #'
 #' @keywords internal
 #' @noRd
@@ -495,7 +497,7 @@ check_javastics_workspace <- function(javastics, workspace = NULL) {
     }
   } else {
     tt <- try(ws <- get_javastics_workspace(javastics), silent = TRUE)
-    if (methods::is(tt, "try-error")) {
+    if (inherits(tt, "try-error")) {
       warning(
         "No workspace directory has been set, use set_java_wd to do so,
               or \n give it as input of the function !"
@@ -618,6 +620,7 @@ exists_javastics_pref <- function(javastics) {
 #' @keywords internal
 #'
 #' @noRd
+#'
 
 get_xml_doc <- function(file) {
   suppressMessages(doc <- SticsRFiles:::xmldocument(file))
@@ -634,9 +637,25 @@ get_xml_doc <- function(file) {
 #' @keywords internal
 #'
 #' @noRd
+#'
 get_doc_values <- function(xml_doc, xpath) {
   suppressMessages(val <- SticsRFiles:::get_values(xml_doc, xpath))
   val
+}
+
+#' Setting value xml document
+#'
+#' @param xml_doc An xml document
+#' @param xpath an xml path
+#' @param value A value to set according to xpath
+#'
+#' @return a node or attibute value
+#' @keywords internal
+#'
+#' @noRd
+#'
+set_doc_values <- function(xml_doc, xpath, value) {
+  suppressMessages(val <- SticsRFiles:::set_values(xml_doc, xpath, value))
 }
 
 #' Deleting an xml document
@@ -647,6 +666,21 @@ get_doc_values <- function(xml_doc, xpath) {
 #' @keywords internal
 #'
 #' @noRd
+#'
 delete_doc <- function(xml_doc) {
   suppressMessages(val <- SticsRFiles:::delete(xml_doc))
+}
+
+#' Deleting an xml document
+#'
+#' @param xml_doc An xml document
+#' @param xml_path xml file path
+#'
+#' @return None
+#' @keywords internal
+#'
+#' @noRd
+#'
+save_doc <- function(xml_doc, xml_path) {
+  suppressMessages(val <- SticsRFiles:::save_xml_doc(xml_doc))
 }
