@@ -247,7 +247,8 @@ get_javastics_path <- function() {
 #' @param write boolean, TRUE if `javastics_path` has to be written in
 #' a `.Renviron` file, FALSE otherwise
 #'
-# @return
+#' @return None
+#'
 #' @keywords internal
 #'
 #' @noRd
@@ -294,12 +295,17 @@ exists_javastics_path <- function() {
 #' @details Rising an exception for each checking step !
 #' @param javastics JavaSTICS installation root folder
 #'
+#' @return None
+#'
 #' @examples
 #' \dontrun{
 #' check_javastics_path("/path/to/JavaSTICS/folder")
 #' }
 #'
+#'
+#'
 #' @keywords internal
+#'
 #'
 #' @noRd
 #'
@@ -324,11 +330,13 @@ check_javastics_path <- function(javastics) {
 #' @param javastics_path Absolute path of the root directory of JavaSTICS
 #'
 #' @return None
+#'
 #' @keywords internal
 #'
 #' @noRd
 #'
 # @examples
+
 write_javastics_path <- function(javastics_path) {
   renviron_path <- file.path(path.expand("~"), ".Renviron")
   env_string <- paste0('javastics_path="', javastics_path, '"')
@@ -344,7 +352,7 @@ write_javastics_path <- function(javastics_path) {
     content <- env_string
   }
 
-  writeLines(text = content, con = renviron_path)
+  invisible(writeLines(text = content, con = renviron_path))
 }
 
 #' @title Getting current workspace in JavaSTICS preferences configuration
@@ -548,7 +556,7 @@ check_javastics_workspace <- function(javastics, workspace = NULL) {
 }
 
 
-#' Initialize JavaSTICS preferences
+#' Initialize JavaSTICS preferences file
 #'
 #' @description Initialize the JavaSTICS `preferences.xml` file.
 #'
@@ -647,8 +655,7 @@ exists_javastics_pref <- function(javastics) {
 #'
 
 get_xml_doc <- function(file) {
-  suppressMessages(doc <- SticsRFiles:::xmldocument(file))
-  doc
+  suppressMessages(SticsRFiles:::xmldocument(file))
 }
 
 
@@ -663,8 +670,8 @@ get_xml_doc <- function(file) {
 #' @noRd
 #'
 get_doc_values <- function(xml_doc, xpath) {
-  suppressMessages(val <- SticsRFiles:::get_values(xml_doc, xpath))
-  val
+  suppressMessages(values <- SticsRFiles:::get_values(xml_doc, xpath))
+  values
 }
 
 #' Setting value xml document
@@ -679,7 +686,7 @@ get_doc_values <- function(xml_doc, xpath) {
 #' @noRd
 #'
 set_doc_values <- function(xml_doc, xpath, value) {
-  suppressMessages(val <- SticsRFiles:::set_values(xml_doc, xpath, value))
+  suppressMessages(invisible(SticsRFiles:::set_values(xml_doc, xpath, value)))
 }
 
 #' Deleting an xml document
@@ -692,7 +699,7 @@ set_doc_values <- function(xml_doc, xpath, value) {
 #' @noRd
 #'
 delete_doc <- function(xml_doc) {
-  suppressMessages(val <- SticsRFiles:::delete(xml_doc))
+  suppressMessages(invisible((SticsRFiles:::delete(xml_doc)))
 }
 
 #' Deleting an xml document
@@ -706,5 +713,5 @@ delete_doc <- function(xml_doc) {
 #' @noRd
 #'
 save_doc <- function(xml_doc, xml_path) {
-  suppressMessages(val <- SticsRFiles:::save_xml_doc(xml_doc, xml_path))
+  suppressMessages(invisible(SticsRFiles:::save_xml_doc(xml_doc, xml_path)))
 }
