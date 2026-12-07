@@ -2,8 +2,11 @@
 
 MAIN CHANGES:
   * set verbose to FALSE in stics_wrapper
-  * feat: add a progress bar to stics_wrapper
+  * feat: add a progress bar to stics_wrapper execution
   * refactor: replace `doParallel/foreach` with `future` in stics_wrapper
+  * importing SticsRFiles functions attached to stics, javastics workspace/path and
+  commands
+  
 
 FIXES:
   * Removed `print`, `message` are now used
@@ -14,6 +17,7 @@ FIXES:
   * javastics runs error detection (for failing STICS simulations)
   * report failed USMs in rotations instead of stopping
   * replace wrong next() calls with `next`
+  * code linting: fix lines length and remove functions return
 
 DOCUMENTATION:
   * DESCRIPTION improved
