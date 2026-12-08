@@ -469,6 +469,18 @@ run_rotation <- function(
       }
     }
 
+    # Add the required variables missing from var.mod before running the
+    # model, so that it does not have to be re-run to simulate them
+    varmod_updated <- FALSE
+    if (!keep_all_data) {
+      if (!is.null(sit_var_dates_mask)) {
+        req_var_names <- colnames(sit_var_dates_mask[[situation]])
+      } else {
+        req_var_names <- var
+      }
+      varmod_updated <- update_varmod(run_dir, req_var_names, verbose)
+    }
+
     # Initialize out content
     sim_list <- vector("list", nrow(param_values_sit))
     flag_error <- rep(FALSE, nrow(param_values_sit))
@@ -510,7 +522,7 @@ run_rotation <- function(
 
       # Handle the simulation (may be repeated - using flag simulate - in case
       # some configuration files are not well defined)
-      varmod_modified <- FALSE
+      varmod_modified <- varmod_updated
       simulate <- TRUE
       while (simulate) {
         is_successive <- is_successive_usm(successive, situation)
@@ -786,6 +798,67 @@ run_rotation <- function(
     progress()
   }
   rotation_out
+}
+
+
+#' @title Add required variables to the var.mod file
+#'
+#' @description Reads the var.mod file of a USM workspace and appends the
+#' required variables it does not contain yet (or creates it if it does not
+#' exist), so that the model simulates them at its first run.
+#'
+#' @param run_dir path of the Stics workspace of the USM
+#' @param req_var_names vector of required variables names (Stics names, e.g.
+#' "lai(n)", or column names, e.g. "lai_n")
+#' @param verbose Logical value indicating if information messages must be
+#' displayed or not.
+#'
+#' @return TRUE if the var.mod file has been modified, FALSE otherwise
+#'
+#' @keywords internal
+#'
+#' @noRd
+
+update_varmod <- function(run_dir, req_var_names, verbose) {
+  if (length(req_var_names) == 0) {
+    return(FALSE)
+  }
+
+  varmod_file <- file.path(run_dir, "var.mod")
+  varmod_exists <- file.exists(varmod_file)
+  varmod_vars <- character(0)
+  if (varmod_exists) {
+    varmod_vars <- trimws(SticsRFiles::get_varmod(run_dir))
+    varmod_vars <- varmod_vars[varmod_vars != ""]
+  }
+
+  # Compare names in the same format (column names, e.g. lai_n)
+  missing_vars <- req_var_names[
+    !SticsRFiles:::var_to_col_names(req_var_names) %in%
+      SticsRFiles:::var_to_col_names(varmod_vars)
+  ]
+  if (length(missing_vars) == 0) {
+    return(FALSE)
+  }
+
+  if (verbose) {
+    message(
+      "Variable(s) ",
+      paste(missing_vars, collapse = ", "),
+      " added in ",
+      varmod_file
+    )
+  }
+
+  # force = TRUE: variables are not checked against outputs.csv, so that
+  # variables of Stics versions not known by SticsRFiles can be simulated
+  SticsRFiles::gen_varmod(
+    workspace = run_dir,
+    var = missing_vars,
+    append = varmod_exists,
+    force = TRUE
+  )
+  TRUE
 }
 
 
