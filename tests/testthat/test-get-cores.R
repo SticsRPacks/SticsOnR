@@ -1,6 +1,6 @@
 context("Test getting cores number")
 
-test_that("Without parallel", {
+test_that("Without parallel, one single core is returned", {
   # always 1 returned cores nb
   # whithout or with required_nb
   expect_equal(get_cores_nb(), 1)
