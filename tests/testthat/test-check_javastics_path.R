@@ -5,7 +5,7 @@ workspace_path <- SticsRFiles::get_examples_path(
   stics_version = stics_version
 )
 
-context("Exist Javasitcs ")
+context("Exist Javastics ")
 
 test_that("exist Javastics", {
   expect_error(check_javastics_path(workspace_path))
