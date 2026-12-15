@@ -11,3 +11,16 @@ test_that("exist Javastics", {
   expect_error(check_javastics_path(workspace_path))
   expect_error(check_javastics_path(file.path(workspace_path, "xxx")))
 })
+
+
+test_that("id dir a Javastics one", {
+  javastics <- local_fake_javastics_dir()
+  expect_error(
+    check_javastics_path(javastics),
+    regexp = "This directory is not a JavaSTICS one"
+  )
+  local_fake_javastics_exe(dir = javastics)
+  expect_true(is.null(check_javastics_path(javastics)))
+})
+
+# check javastics worksoace
