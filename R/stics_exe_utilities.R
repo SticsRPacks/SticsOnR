@@ -63,7 +63,8 @@ set_stics_exe <- function(
 
   if (stics_exe == "stics_modulo" || stics_exe == "sticsmodulo") {
     # ' stics_exe= "modulostics"
-    switch(user_os(),
+    switch(
+      user_os(),
       lin = {
         "modulostics_linux"
       },
@@ -503,7 +504,7 @@ complete_version <- function(stics_version) {
 #'
 check_stics_exe <- function(
   model_path,
-  add_version = FALSE,
+  add_version = TRUE,
   stop_on_error = TRUE,
   verbose = FALSE
 ) {
@@ -535,13 +536,13 @@ check_stics_exe <- function(
       stop(paste(
         "File",
         model_path,
-        "is either not executable, or an exe for another OS."
+        "is neither not a STICS executable nor an exe for this OS."
       ))
     } else {
       if (verbose) {
         cli::cli_alert_danger(
-          "File {.val {model_path}} is either not
-                                        executable, or an exe for another OS."
+          "File {.val {model_path}} is neither a STICS
+                                        executable, nor an exe for this OS."
         )
       }
       return(invisible(FALSE))
