@@ -63,8 +63,7 @@ set_stics_exe <- function(
 
   if (stics_exe == "stics_modulo" || stics_exe == "sticsmodulo") {
     # ' stics_exe= "modulostics"
-    switch(
-      user_os(),
+    switch(user_os(),
       lin = {
         "modulostics_linux"
       },

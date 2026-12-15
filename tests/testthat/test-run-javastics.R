@@ -72,8 +72,8 @@ test_that("run_javastics returns an error for valid stics exe, stics_custom_test
   expect_error(
     suppressMessages(run_javastics(
       javastics = javastics_dir,
-      workspace = local_test_workspace() #,
-      #stics_exe = file.path(javastics_dir, "bin", "stics_custom_test")
+      workspace = local_test_workspace() # ,
+      # stics_exe = file.path(javastics_dir, "bin", "stics_custom_test")
     )),
   )
 })

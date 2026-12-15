@@ -24,7 +24,7 @@ local_fake_stics_exe <- function(
     return(exe_path)
   }
 
-  if (!add_version_line) version_line = ""
+  if (!add_version_line) version_line <- ""
 
   exe <- get_fake_stics_exe_script(
     version_line = version_line,

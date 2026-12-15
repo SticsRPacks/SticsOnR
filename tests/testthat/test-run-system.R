@@ -43,7 +43,7 @@ test_that("run_system stops when not any subdirectories in workspace", {
     suppressWarnings(run_system(
       stics_exe,
       workspace,
-      usm = c("usm1", "usm2", "usm3", 'usm4')
+      usm = c("usm1", "usm2", "usm3", "usm4")
     )),
     regexp = "One or more directories does/do not exist",
     fixed = TRUE
