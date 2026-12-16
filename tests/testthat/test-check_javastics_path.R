@@ -14,7 +14,7 @@ test_that("exist Javastics", {
 
 
 test_that("id dir a Javastics one", {
-  javastics <- local_fake_javastics_dir()
+  javastics <- local_fake_javastics_dir(add_javastics_exe = FALSE)
   expect_error(
     check_javastics_path(javastics),
     regexp = "This directory is not a JavaSTICS one"
