@@ -20,9 +20,9 @@ local_fake_stics_exe <- function(
 ) {
   exe_path <- file.path(dir, name)
 
-  if (file.exists(exe_path)) {
-    return(exe_path)
-  }
+  # if (file.exists(exe_path)) {
+  #   return(exe_path)
+  # }
 
   if (!add_version_line) version_line <- ""
 
@@ -40,24 +40,26 @@ local_fake_stics_exe <- function(
 get_fake_stics_exe_script <- function(version_line, exe_path) {
   if (is_windows()) {
     exe_path <- paste0(exe_path, ".bat")
-    unlink(exe_path, force = TRUE)
+    if (file.exists(exe_path)) {
+      unlink(exe_path, force = TRUE)
+    }
     writeLines(
-      c(
-        "echo off",
+      c("@echo off",
         "set version=%~1",
         "",
         "if [%1]==[] exit /b",
         paste0(
           "if \"%version%\"==\"--version\" ",
-          "echo \"",
-          version_line,
-          "\""
+          "echo" ,
+          version_line
         )
       ),
       exe_path
     )
   } else {
-    unlink(exe_path, force = TRUE)
+    if (file.exists(exe_path)) {
+      unlink(exe_path, force = TRUE)
+    }
     writeLines(
       c(
         "#!/bin/sh",
