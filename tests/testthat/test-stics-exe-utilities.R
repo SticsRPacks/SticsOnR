@@ -130,8 +130,10 @@ test_that("set_stics_exe adds a new executable from a path", {
   set_stics_exe(javastics, exe, verbose = FALSE)
 
   # The executable has been copied in the bin folder of JavaStics ...
-  expect_true(file.exists(file.path(javastics, "bin", "stics_new_test")) |
-    file.exists(file.path(javastics, "bin", "stics_new_test.bat")))
+  expect_true(
+    file.exists(file.path(javastics, "bin", "stics_new_test")) |
+      file.exists(file.path(javastics, "bin", "stics_new_test.bat"))
+  )
 
   # ... and added in the preferences, named after the user OS, then selected
   new_name <- paste0("stics_new_test_", user_os())
@@ -157,7 +159,10 @@ test_that("set_stics_exe adds a new executable from a path", {
 test_that("get_version_number reads the version from the executable", {
   skip_on_os("windows")
 
-  exe <- local_fake_stics_exe(version_line = " stics_v10.4.1_2025-07-30")
+  exe <- local_fake_stics_exe(
+    dir = tempdir(),
+    version_line = " stics_v10.4.1_2025-07-30"
+  )
 
   version <- get_version_number(exe)
   expect_equal(as.character(version), "10.4.1")
