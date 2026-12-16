@@ -63,7 +63,7 @@ run_javastics <- function(
   on.exit(setwd(current_wd), add = TRUE)
 
   # Use absolute path from now on:
-  javastics <- normalizePath(javastics, winslash = "/")
+  javastics <- normalizePath(javastics, winslash = "/", mustWork = FALSE)
   workspace <- normalizePath(
     workspace,
     winslash = "/",
@@ -78,13 +78,13 @@ run_javastics <- function(
     )
   }
 
+  # Checking javastics path
+  check_javastics_path(javastics)
+
   # Help people that don't remember well the standard name:
   if (stics_exe == "stics_modulo" || stics_exe == "sticsmodulo") {
     stics_exe <- "modulostics"
   }
-
-  # Checking javastics path
-  check_javastics_path(javastics)
 
   # Getting right executable name for the platform
   if (stics_exe == "modulostics") {
