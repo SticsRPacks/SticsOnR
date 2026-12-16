@@ -63,6 +63,9 @@ run_system <- function(
   first_wd <- getwd()
   on.exit(setwd(first_wd), add = TRUE)
 
+  # Optional model executable checking
+  if (check) check_stics_exe(stics_exe)
+
   # Default one usm directory
   run_dir <- normalizePath(workspace, winslash = "/")
 
@@ -80,15 +83,21 @@ run_system <- function(
   # testing id dirs exist
   dirs_exist <- file.exists(run_dir)
 
-  if (!all(dirs_exist)) {
+  # test if run_dir is empty ( usm = "all") and
+  # not any usm directory in run_dir
+  if (!is.null(usm) && length(dirs_exist) == 0) {
     stop(
-      "One or more directories does/do not exist: ",
-      paste0(run_dir[!dirs_exist], collapse = ", ")
+      "Not any usm subdirectory in workspace: ",
+      workspace
     )
   }
 
-  # optional model executable checking
-  if (check) check_stics_exe(stics_exe)
+  if (!all(dirs_exist)) {
+    stop(
+      "One or more directories does/do not exist: ",
+      workspace
+    )
+  }
 
   nb_usms <- length(run_dir)
   usms_out <- vector("list", nb_usms)

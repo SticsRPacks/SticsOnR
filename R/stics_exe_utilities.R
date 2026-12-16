@@ -89,7 +89,7 @@ set_stics_exe <- function(
 
   # Case 2: stics_exe is an executable from the bin directory in JavaStics:
   exe_file_name <- basename(stics_exe)
-  java_stics_exe <- file.path(javastics, "bin", stics_exe)
+  java_stics_exe <- file.path(javastics, "bin", exe_file_name)
 
   if (check_stics_exe(model_path = java_stics_exe, stop_on_error = FALSE)) {
     # If the executable is already listed with a name:
@@ -182,7 +182,7 @@ set_stics_exe <- function(
   # Adding the new exe in the list, and name it using the exe name
   # + the user OS name
   new_stics_name <- paste0(
-    gsub(".exe", "", exe_file_name),
+    gsub(".exe|.bat", x = exe_file_name, replacement = ""),
     "_",
     user_os()
   )
@@ -503,7 +503,7 @@ complete_version <- function(stics_version) {
 #'
 check_stics_exe <- function(
   model_path,
-  add_version = FALSE,
+  add_version = TRUE,
   stop_on_error = TRUE,
   verbose = FALSE
 ) {
@@ -535,13 +535,13 @@ check_stics_exe <- function(
       stop(paste(
         "File",
         model_path,
-        "is either not executable, or an exe for another OS."
+        "is neither not a STICS executable nor an exe for this OS."
       ))
     } else {
       if (verbose) {
         cli::cli_alert_danger(
-          "File {.val {model_path}} is either not
-                                        executable, or an exe for another OS."
+          "File {.val {model_path}} is neither a STICS
+                                        executable, nor an exe for this OS."
         )
       }
       return(invisible(FALSE))
@@ -568,11 +568,13 @@ check_stics_exe <- function(
     # attaching the version attribute & removing the output one
     # Filtering only the first line in case of other information
     # exist on additional lines (commit,...)
-    attr(success_status, "version") <- get_version(
-      attr(success_status, "output")[1],
+    version_string <- attr(success_status, "output")[1]
+    attr(success_status, "output") <- NULL
+    version <- get_version(
+      version_string,
       numeric = FALSE
     )
-    attr(success_status, "output") <- NULL
+    attr(success_status, "version") <- version
   }
 
   invisible(success_status)
