@@ -16,7 +16,7 @@
 #' @noRd
 local_fake_javastics_dir <- function(
   current = "modulostics",
-  add_javastics_exe = FALSE,
+  add_javastics_exe = TRUE,
   add_stics_exe = FALSE,
   stics_exe = "fake_exe",
   envir = parent.frame()
@@ -49,8 +49,7 @@ local_fake_javastics_dir <- function(
   #   .env = envir
   # )
 
-  cleanup <- substitute(unlink(dir, recursive = TRUE), list(dir = javastics))
-  do.call(on.exit, list(cleanup, add = TRUE), envir = envir)
+
 
   if (add_javastics_exe) {
     local_fake_javastics_exe(dir = javastics)
@@ -59,6 +58,9 @@ local_fake_javastics_dir <- function(
   if (add_stics_exe) {
     local_fake_stics_exe(dir = javastics, name = stics_exe)
   }
+
+  # cleanup <- substitute(unlink(dir, recursive = TRUE), list(dir = javastics))
+  # do.call(on.exit, list(cleanup, add = TRUE), envir = envir)
 
   javastics
 }
@@ -87,8 +89,8 @@ local_fake_javastics_exe <- function(
   writeLines(c("#!/bin/sh", "echo test"), exe)
   Sys.chmod(exe, mode = "0755")
 
-  cleanup <- substitute(unlink(file), list(file = exe))
-  do.call(on.exit, list(cleanup, add = TRUE), envir = envir)
+  # cleanup <- substitute(unlink(file), list(file = exe))
+  # do.call(on.exit, list(cleanup, add = TRUE), envir = envir)
 
   exe
 }
@@ -136,8 +138,8 @@ local_fake_javastics_cmd <- function(
   writeLines(lines, script)
   Sys.chmod(script, mode = "0755")
 
-  cleanup <- substitute(unlink(file), list(file = script))
-  do.call(on.exit, list(cleanup, add = TRUE), envir = envir)
+  # cleanup <- substitute(unlink(file), list(file = script))
+  # do.call(on.exit, list(cleanup, add = TRUE), envir = envir)
 
   script
 }
