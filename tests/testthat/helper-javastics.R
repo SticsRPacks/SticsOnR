@@ -50,7 +50,6 @@ local_fake_javastics_dir <- function(
   # )
 
 
-
   if (add_javastics_exe) {
     local_fake_javastics_exe(dir = javastics)
   }

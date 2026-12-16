@@ -122,7 +122,7 @@ test_that("set_stics_exe informs the user about the selected executable", {
 })
 
 test_that("set_stics_exe adds a new executable from a path", {
-  #skip_on_os("windows")
+  # skip_on_os("windows")
 
   javastics <- local_fake_javastics_dir(current = "modulostics")
   exe <- local_fake_stics_exe(dir = tempdir(), name = "stics_new_test")
@@ -131,7 +131,7 @@ test_that("set_stics_exe adds a new executable from a path", {
 
   # The executable has been copied in the bin folder of JavaStics ...
   expect_true(file.exists(file.path(javastics, "bin", "stics_new_test")) |
-              file.exists(file.path(javastics, "bin", "stics_new_test.bat")))
+    file.exists(file.path(javastics, "bin", "stics_new_test.bat")))
 
   # ... and added in the preferences, named after the user OS, then selected
   new_name <- paste0("stics_new_test_", user_os())

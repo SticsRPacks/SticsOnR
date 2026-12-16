@@ -44,13 +44,14 @@ get_fake_stics_exe_script <- function(version_line, exe_path) {
       unlink(exe_path, force = TRUE)
     }
     writeLines(
-      c("@echo off",
+      c(
+        "@echo off",
         "set version=%~1",
         "",
         "if [%1]==[] exit /b",
         paste0(
           "if \"%version%\"==\"--version\" ",
-          "echo" ,
+          "echo",
           version_line
         )
       ),
